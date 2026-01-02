@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GB Design – Tạo Ticket Hỗ Trợ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f4f4f4, #e9e9e9);
+}
+
+/* Container */
+.ticket-container {
+  max-width: 480px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.desc {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* Form */
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1877f2, #0d5bd7);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ticket-container">
+  <h1>🎫 Tạo Ticket Hỗ Trợ</h1>
+  <div class="desc">
+    Vui lòng điền thông tin để GB Design hỗ trợ bạn nhanh nhất.
+  </div>
+
+  <form onsubmit="sendTicket(event)">
+    <label>Họ và tên</label>
+    <input type="text" id="name" required placeholder="Nguyễn Văn A">
+
+    <label>Liên hệ (Zalo / Facebook / Email)</label>
+    <input type="text" id="contact" required placeholder="Zalo / Facebook / Email">
+
+    <label>Loại vấn đề</label>
+    <select id="type" required>
+      <option value="">-- Chọn loại --</option>
+      <option>Thiết kế hình ảnh</option>
+      <option>Website / Google Sites</option>
+      <option>Sửa lỗi / Bảo trì</option>
+      <option>Khác</option>
+    </select>
+
+    <label>Nội dung chi tiết</label>
+    <textarea id="message" rows="4" required placeholder="Mô tả vấn đề bạn đang gặp..."></textarea>
+
+    <button type="submit">📨 Gửi ticket</button>
+  </form>
+
+  <div class="footer-note">
+    Ticket sẽ được xử lý qua Facebook trong thời gian sớm nhất.
+  </div>
+</div>
+
+<script>
+function sendTicket(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const contact = document.getElementById("contact").value;
+  const type = document.getElementById("type").value;
+  const message = document.getElementById("message").value;
+
+  const text = 
+`🎫 TICKET HỖ TRỢ GB DESIGN
+
+👤 Tên: ${name}
+📞 Liên hệ: ${contact}
+📌 Loại vấn đề: ${type}
+
+📝 Nội dung:
+${message}`;
+
+  const url = "https://www.facebook.com/BaoNguyenADVN";
+
+  alert("Ticket đã tạo!\nBạn sẽ được chuyển sang Facebook để gửi nội dung.");
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
